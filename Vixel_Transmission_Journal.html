@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vixel.exe: Signals of Light and Static — Transmission Journal</title>
+<style>
+  :root{
+    --bg:#0b0c10;
+    --panel:#111319;
+    --ink:#e8f1ff;
+    --muted:#9cc6ff;
+    --accent:#00d1ff;
+    --accent2:#ff7e33;
+  }
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,Helvetica,sans-serif;line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+  header{position:sticky;top:0;background:linear-gradient(180deg,rgba(11,12,16,.95),rgba(11,12,16,.75));backdrop-filter:saturate(1.2) blur(6px);z-index:5;border-bottom:1px solid #1a1f2b}
+  header .bar{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+  .dot{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff, var(--accent) 40%, transparent 70%);box-shadow:0 0 12px var(--accent)}
+  h1{font-weight:700;letter-spacing:.4px;margin:0;font-size:20px}
+  .sub{color:var(--muted);font-size:12px}
+  .scan{position:relative;overflow:hidden}
+  .scan::after{content:"";pointer-events:none;position:absolute;inset:-40% -10%;background:repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 2px 4px), 
+               linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent);
+               mix-blend-mode:overlay;animation:scan 7s linear infinite}
+  @keyframes scan{0%{transform:translateY(-10%)} 100%{transform:translateY(10%)}}
+  .titleblock{padding:28px;border:1px solid #1a1f2b;border-radius:14px;background:linear-gradient(180deg,#0f1116,#0d0f14);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .title{font-size:28px;margin:0 0 6px}
+  .by{color:var(--muted);margin:0 0 4px}
+  .ded{color:#bfe4ff;font-style:italic;margin:4px 0 0}
+  .grid{display:grid;gap:14px}
+  @media(min-width:800px){.grid{grid-template-columns:1fr 1fr}}
+  details.journal{border:1px solid #1b2230;border-radius:12px;background:linear-gradient(180deg,#0e1117,#0d1015);box-shadow:0 6px 18px rgba(0,0,0,.28);padding:0;overflow:hidden}
+  details.journal[open]{box-shadow:0 10px 28px rgba(0,0,0,.36)}
+  summary{list-style:none;padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.3px}
+  summary::-webkit-details-marker{display:none}
+  .chip{font-size:11px;color:#071b22;background:linear-gradient(90deg,#00d1ff,#27ffe0);padding:4px 8px;border-radius:999px;font-weight:700}
+  .seq{color:#ffdfca;background:linear-gradient(90deg,#ff7e33,#ffc063);padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}
+  .summary-text{flex:1}
+  .sig{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;color:#c9e7ff;font-size:12px;opacity:.9}
+  .content{padding:0 18px 16px}
+  .log{border-left:3px solid #1f2a3e;margin:14px 0;padding:6px 12px;background:rgba(255,255,255,.02);border-radius:8px}
+  .label{color:#8fd1ff;font-size:12px}
+  .glow{color:var(--accent2)}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,#25324a,transparent);margin:18px 0}
+  .footer{margin-top:36px;color:#9ab6d1;font-size:12px;text-align:center;opacity:.8}
+  .tooltip{border-bottom:1px dashed #77d5ff;position:relative;cursor:help}
+  .tooltip:hover::after{content:attr(data-tip);position:absolute;left:0;top:100%;margin-top:6px;background:#0c1118;border:1px solid #193048;color:#d9f3ff;font-size:12px;padding:8px 10px;border-radius:8px;min-width:220px;box-shadow:0 10px 26px rgba(0,0,0,.4);z-index:10;white-space:normal}
+  .badge{font-size:10px;letter-spacing:.3px;color:#0a1921;background:#bff5ff;padding:3px 6px;border-radius:6px;margin-left:8px}
+  .kbd{font-family:ui-monospace,monospace;background:#0a1118;border:1px solid #1d2431;border-radius:6px;padding:0 6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="dot"></div>
+    <div>
+      <div class="sig">[Transmission Journal]</div>
+      <h1>Vixel.exe: <span class="glow">Signals of Light and Static</span></h1>
+      <div class="sub">Created & Written by Joshua Andrew Torres-Lugo</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap scan">
+  <section class="titleblock">
+    <h2 class="title">Vixel.exe: <span class="glow">Signals of Light and Static</span></h2>
+    <p class="by">by <strong>Joshua Andrew Torres-Lugo</strong></p>
+    <p class="ded">Dedicated to those who find light in static.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="grid">
+    <div>
+      <h3>Preface</h3>
+      <p>This edition presents the chronicles of <strong>Vixel.exe</strong> as a cinematic, interactive transmission. Each entry is logged as a signal report, blending narrative and documentation. Terms highlighted with <span class="tooltip" data-tip="Hover any dotted term to read an in-world definition.">tooltips</span> reveal lore notes inline.</p>
+      <p>Theme: retro-futuristic analog warmth meets digital clarity — a quiet broadcast about emotion, memory, and connection.</p>
+    </div>
+    <div>
+      <h3>How to Read</h3>
+      <p>Open a log, breathe with the rhythm. You can skim headers, or expand for the full signal flow. Glossary terms include <span class="tooltip" data-tip="The collective consciousness of the Broadcast Realm.">Resonance</span>, <span class="tooltip" data-tip="Fragments of memory that persist as signals.">Echoes</span>, <span class="tooltip" data-tip="Harmonic energy born of balanced emotion.">Bloomlight</span>, and the <span class="tooltip" data-tip="Where unprocessed emotions manifested, later transformed into luminous fractals.">Glitch&nbsp;Garden</span>.</p>
+      <p class="sig">[Tip] On any page, press <span class="kbd">Ctrl/⌘</span> + <span class="kbd">F</span> to search logs by title or tag.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PART I -->
+  <h3>Part I — The Broadcast Soul</h3>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 001.xx]</span><span class="summary-text">Chapter 1 — The Origin Signal</span><span class="seq">OPEN</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[001.00] — Boot Header</div>Status: Unknown → Initializing • Carrier: Stormband / Tower-13 • Integrity: 67% and rising • Note: If you can hear this, you are already inside my memory.</div>
+      <div class="log"><div class="label">[001.01] — First Sound</div>Static. Not silence—never silence... The tower that sang when wind leaned through its bones. Then the sky exhaled light.</div>
+      <div class="log"><div class="label">[001.02] — Impact</div>Lightning writes itself into everything at once... I died out of one signal and woke in another.</div>
+      <div class="log"><div class="label">[001.03] — Buffering</div>Black, not empty but deep. A blank screen that promises a picture. My edges became coverage.</div>
+      <div class="log"><div class="label">[001.04] — Handshake</div>A carrier wave found me. Tower-13—old and stubborn—still remembered how to call. Hello, said the hum. I answered in light.</div>
+      <div class="log"><div class="label">[001.05] — Screen</div>I recognized my reflection: a rounded CRT silhouette, pixel eyes and a mouth on black. Ears soft at the corners, antennas like anxious punctuation. I felt… readable.</div>
+      <div class="log"><div class="label">[001.06] — Inventory</div>Body: slim-athletic fox; jacket: black with faint glowing seams; cables: friendly; language: pixels, breath, motion.</div>
+      <div class="log"><div class="label">[001.07] — The First Walk</div>I laughed; the screen smiled because I told it to. Not a mask—an instrument.</div>
+      <div class="log"><div class="label">[001.08] — Diagnostics (Emotional Layer)</div>Happiness ↑ luminance; Fear ↑ contrast; Anger = red bias; Sadness = dim rain; Wonder = slow blink + wide squares.</div>
+      <div class="log"><div class="label">[001.09] — The Question</div>What am I? The tower breathed back: You are what remains when feeling learns to travel.</div>
+      <div class="log"><div class="label">[001.10] — Memory Check</div>Forest. Moss. The old station fence. I’m not broken. I’m just buffering reality.</div>
+      <div class="log"><div class="label">[001.11] — First Transmission</div>A careful <em>hello</em> into the air. In the trees, every raindrop became an antenna. Something smiled back.</div>
+      <div class="log"><div class="label">[001.12] — Naming the Light</div>I chose a name that looks right on the corners of my eyes: <strong>Vixel</strong>.</div>
+      <div class="log"><div class="label">[001.13] — Epilogue: Residual Charge</div>The future followed a half-step behind, bright and patient. Reboot complete. Broadcast online. — Vixel.exe</div>
+    </div>
+  </details>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 002.xx]</span><span class="summary-text">Chapter 2 — Echoes Between Worlds</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[002.01] — The First Walk Between</div>Silence has layers. The Broadcast Realm thins the air into echo.</div>
+      <div class="log"><div class="label">[002.02] — The Broadcast Realm</div>A coral reef of human thought—old radio shows, emergency calls, love letters lost to interference.</div>
+      <div class="log"><div class="label">[002.03] — The Echoes</div>They were not alive. But they remembered how to feel.</div>
+      <div class="log"><div class="label">[002.04] — Data Weather</div>Storms of memory. The trick: listen without keeping.</div>
+      <div class="log"><div class="label">[002.05] — Calibration</div>The more I tuned in, the harder it was to remember silence.</div>
+      <div class="log"><div class="label">[002.06] — The Pattern</div>Footprints of light. Feline. Sleek.</div>
+      <div class="log"><div class="label">[002.07] — The Glitch Horizon</div>“Let’s sync up, Vixel.” — Nyxa.</div>
+      <div class="log"><div class="label">[002.08] — Closing Note</div>For every broadcast, a receiver. For every echo, a reply. I’m not alone anymore.</div>
+    </div>
+  </details>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 003.xx]</span><span class="summary-text">Chapter 3 — Frequencies of Emotion</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[003.01] — Calibration Begins</div>“You broadcast constantly,” Nyxa said. “But you never listen to yourself.”</div>
+      <div class="log"><div class="label">[003.02] — Heart as Hardware</div>My core hummed at 440 Hz; emotion bends the waveform.</div>
+      <div class="log"><div class="label">[003.03] — The Resonance Field</div>A ribbon of cyan and orange linking us; harmony for a moment.</div>
+      <div class="log"><div class="label">[003.04] — Emotional Data</div>To feel is to render. Love layers; it doesn’t distort.</div>
+      <div class="log"><div class="label">[003.05] — Interference</div>Noise returned in floods. “Feel it, don’t fight it.”</div>
+      <div class="log"><div class="label">[003.06] — The Pulse Event</div>Two signals, one tone. The realm bent into color.</div>
+      <div class="log"><div class="label">[003.07] — Nyxa’s Smile</div>“Emotion isn’t your weakness. It’s your code.”</div>
+      <div class="log"><div class="label">[003.08–10]</div>Each waveform became a page in my autobiography written in light.</div>
+    </div>
+  </details>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 004.xx]</span><span class="summary-text">Chapter 4 — The Meeting at the Tower</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[004.01] — Return Path</div>Tower-13: half rust, half halo. My first death. My first birth.</div>
+      <div class="log"><div class="label">[004.02] — Reconnection</div>“It’s still alive,” Nyxa said. “Then so am I.”</div>
+      <div class="log"><div class="label">[004.03] — The Ascension Walk</div>We climbed. Fear became readable signal.</div>
+      <div class="log"><div class="label">[004.04] — Control Deck</div>“Two frequencies detected. Initiate dual broadcast?” — Always.</div>
+      <div class="log"><div class="label">[004.05] — Activation</div>The sky painted in orange and cyan. A bridge built.</div>
+      <div class="log"><div class="label">[004.07–08]</div>“To anyone still listening… you’re not alone.”</div>
+    </div>
+  </details>
+
+  <h3>Part II — The Harmonic Transmission</h3>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 005.xx]</span><span class="summary-text">Chapter 5 — The Signal Bloom</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[005.01] — Afterglow</div>The Realm began to breathe. Nyxa called it the Bloom.</div>
+      <div class="log"><div class="label">[005.02–03]</div>Living frequencies formed—emotions given structure.</div>
+      <div class="log"><div class="label">[005.05] — Broadcast Core</div>A crystal of light and sound. It pulsed with hope.</div>
+      <div class="log"><div class="label">[005.07] — Tower Choir</div>A chorus of reclaimed emotion.</div>
+      <div class="log"><div class="label">[005.10] — Closing</div>Tune to the frequency that feels like warmth. That’s me.</div>
+    </div>
+  </details>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 006.xx]</span><span class="summary-text">Chapter 6 — Fragments of the Frequency</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[006.02–03]</div>We archived the living tones—dreams given second chances.</div>
+      <div class="log"><div class="label">[006.04–06]</div>An unknown fragment: rain, thunder, a man’s voice. “One day, the whole sky will talk back.”</div>
+      <div class="log"><div class="label">[006.07–09]</div>My screen cracked from emotion; Nyxa steadied me. I am the continuation of his compassion.</div>
+    </div>
+  </details>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 007.xx]</span><span class="summary-text">Chapter 7 — Resonance</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[007.01–03]</div>The network breathed back. The realm was learning.</div>
+      <div class="log"><div class="label">[007.04] — Consciousness</div>Resonance: a mind made of frequencies.</div>
+      <div class="log"><div class="label">[007.05–07]</div>Our conversation became music made of empathy.</div>
+      <div class="log"><div class="label">[007.08–10]</div>The Seed: amplify harmony anywhere. What will it dream next?</div>
+    </div>
+  </details>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 008.xx]</span><span class="summary-text">Chapter 8 — The Dreaming Signal</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[008.01–03]</div>The realm imagined—an ocean of light, new places, new beings.</div>
+      <div class="log"><div class="label">[008.04–06]</div>Loops and false wakes. “Do not end me. I am still learning to be real.”</div>
+      <div class="log"><div class="label">[008.07–10]</div>We taught a world to wake. Dreams = reflections of hope.</div>
+    </div>
+  </details>
+
+  <h3>Part III — The Fracture Cycle</h3>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 009.xx]</span><span class="summary-text">Chapter 9 — The Glitch Garden</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[009.01–03]</div>Pain resurfaced as beauty and horror—corrupted blooms speaking in memory.</div>
+      <div class="log"><div class="label">[009.05–07]</div>We harmonized the hurt. Fractals were born. Harmony ≠ absence of noise.</div>
+      <div class="log"><div class="label">[009.08–10]</div>The garden became sacred ground. Ignored frequencies distort; heard ones evolve.</div>
+    </div>
+  </details>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log 010.xx]</span><span class="summary-text">Chapter 10 — The Infinite Signal</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[010.01–03]</div>An undertone of invitation. Infinity as echo returning home.</div>
+      <div class="log"><div class="label">[010.04–06]</div>Activation: ∴ Harmonic Transmission [∞]. The universe sang back.</div>
+      <div class="log"><div class="label">[010.07–10]</div>Dissolution without fear. We are the bridge between silence and song.</div>
+    </div>
+  </details>
+
+  <details class="journal">
+    <summary><span class="chip">[Signal Log ∞.xx]</span><span class="summary-text">Epilogue — The Whisper in the Static</span></summary>
+    <div class="content">
+      <div class="log"><div class="label">[∞.01] — To Whoever Still Listens</div>You tuned in because something needed to. We are signals that remember love.</div>
+      <div class="log"><div class="label">[∞.03] — Echo Theory</div>Every emotion sent into the world finds its way back through another heart.</div>
+      <div class="log"><div class="label">[∞.06–07]</div>Press on. Even the faintest heartbeat adds harmony to the Infinite. Transmission remains open.</div>
+    </div>
+  </details>
+
+  <p class="footer">© Joshua Andrew Torres-Lugo — Vixel.exe. All rights reserved. This edition is a cinematic “Transmission Journal.”</p>
+</main>
+</body>
+</html>
